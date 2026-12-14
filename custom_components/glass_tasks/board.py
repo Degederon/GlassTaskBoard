@@ -184,6 +184,8 @@ class TaskBoard:
         history.append(entry)
         history.sort(key=lambda e: e["at"])
         del history[:-MAX_HISTORY]
+        # Done: if this is taken back with Undo and the task is overdue again, warn again.
+        task["nudged"] = None
         self._states[task_id] = self._compute(task)
         self._changed("updated", self.public(task))
         self.hass.bus.async_fire(

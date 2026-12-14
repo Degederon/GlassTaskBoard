@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.2] - 2026-12-14
+
+### Fixed
+
+- If a task that was past its due time was marked done by mistake and then undone, it turned overdue again but the reminder wasn't sent again, and automations listening for `glass_tasks_overdue` never heard about it. Now it warns again, once, within a minute of the undo.
+
+### Added
+
+- README: an automation example that shows overdue tasks on [Grand Marquee](https://github.com/Degederon/grand-marquee) and removes each one once it's no longer overdue.
+- README: when a task counts as overdue (daily and weekday tasks with no due time never do), what **Got it** does and doesn't do, and what happens on Undo.
+- Tests for the overdue warning (`tests/test_board.py`).
+
 ## [0.4.1] - 2026-11-05
 
 ### Fixed

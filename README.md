@@ -6,7 +6,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-0.4.1-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.2-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -175,7 +175,7 @@ After installing or updating, refresh the page once so your browser loads the bo
 If you manage dashboards in YAML (`lovelace: mode: yaml` in `configuration.yaml`), the integration can't edit your resources. It loads the board on every page instead, so it still works. If you prefer to list it yourself, add this under `lovelace: resources:`:
 
 ```yaml
-- url: /glass_tasks/glass-task-board.js?v=0.4.1
+- url: /glass_tasks/glass-task-board.js?v=0.4.2
   type: module
 ```
 
@@ -262,6 +262,9 @@ Available presets: Aurora, Black, Sunset, Ocean, Forest, Lavender, Ember, Graphi
 
 - **Resetting:** each task comes back on its schedule. A late tap fills the time that was due, not the next one.
 - **Overdue:** once a due time passes, the tile glows red, the reminder is sent once, and a pop-up appears on the board. **Done** asks who did it; if that window is closed without picking anyone, the pop-up comes back. **Remind me in 15 min** hides it for a while; **Got it** hides it until the task's next due time. Each screen remembers this for itself, and the pop-up closes on its own once someone does the task.
+- **When a task counts as overdue:** only once a due time passes. A daily or weekday task with no due time stays due all day and quietly resets the next day; it never goes overdue. An every-few-days or one-time task with no due time goes overdue at midnight after its day.
+- **Got it isn't done:** it only hides the pop-up on that screen. The task stays overdue (on the board, its sensor and anywhere else that shows it) until someone marks it done.
+- **Undo:** if a task is marked done by mistake and that's undone while it's past its due time, it goes overdue again and the reminder is sent again.
 - **Ambient mode:** after 120 seconds without a touch, the board shows a large clock and cycles through what's due. Tap anywhere to wake it.
 
 ## Dashboard configuration
@@ -426,6 +429,61 @@ actions:
       entity_id: switch.hallway_tablet_screen
 ```
 
+### Show overdue tasks on Grand Marquee
+
+With [Grand Marquee](https://github.com/Degederon/grand-marquee), overdue tasks can scroll across the screen in red. Each one is removed again as soon as it's no longer overdue: when it's done, when a new day resets it, or when the task is edited or deleted. Make sure **Messages** is ticked under **What to show** on the marquee card.
+
+```yaml
+alias: Glass tasks on the marquee
+mode: queued
+triggers:
+  - trigger: event
+    event_type: glass_tasks_overdue
+    id: overdue
+  - trigger: state
+    entity_id: sensor.glass_task_board_tasks_to_do
+    id: sweep
+  - trigger: homeassistant
+    event: start
+    id: sweep
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: overdue
+        sequence:
+          - action: grand_marquee.add_message
+            data:
+              id: "task_{{ trigger.event.data.id }}"
+              text: "Overdue: {{ trigger.event.data.title }}"
+              icon: mdi:clipboard-alert
+              urgent: true
+    default:
+      - variables:
+          still_overdue: >
+            {{ states.sensor
+               | selectattr('attributes.task_id', 'defined')
+               | selectattr('state', 'eq', 'overdue')
+               | map(attribute='attributes.task_id')
+               | map('regex_replace', '^', 'task_')
+               | list }}
+          stale: >
+            {{ state_attr('sensor.grand_marquee_messages', 'messages') | default([], true)
+               | map(attribute='id')
+               | select('match', 'task_')
+               | reject('in', still_overdue)
+               | list }}
+      - repeat:
+          for_each: "{{ stale }}"
+          sequence:
+            - action: grand_marquee.remove_message
+              data:
+                id: "{{ repeat.item }}"
+```
+
+> [!NOTE]
+> Don't remove the message only on `glass_tasks_completed`. A task also stops being overdue when a new day resets it or it's edited or deleted, and those don't fire that event, so the message would stay on the marquee.
+
 ### Tick a task off with an NFC tag
 
 ```yaml
@@ -516,10 +574,11 @@ The board and the task form in each language (the tasks are examples a household
 
 ## Development
 
-The schedule logic has no Home Assistant dependencies and comes with tests:
+The schedule logic has no Home Assistant dependencies, and the task store's tests use small stand-ins for Home Assistant, so both run with plain Python:
 
 ```sh
 python3 tests/test_schedule.py
+python3 tests/test_board.py
 ```
 
 ## Troubleshooting
