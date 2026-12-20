@@ -1,16 +1,22 @@
 <div align="center">
 
+<img src="custom_components/glass_tasks/brand/icon@2x.png" alt="Glass Task Board icon" width="96">
+
 # Glass Task Board
 
 **A frosted-glass board for the jobs your home repeats, for Home Assistant.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-0.4.2-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.3-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=GlassTaskBoard&category=integration)
+
 </div>
+
+Created by Degederon as a concept household task board application. Be sure to post your [comments and feedback](https://github.com/Degederon/GlassTaskBoard/issues)!
 
 Beautiful design and ease of use. https://github.com/Degederon/GlassTaskBoard
 
@@ -24,7 +30,7 @@ Glass Task Board is the companion to [Glass Message Board](https://github.com/De
 
 ### Install
 
-1. **Add the repository.** In Home Assistant, go to **Settings → Marketplace → Add via link** (on versions before 2026.11, use **HACS → ⋮ → Custom repositories**). Paste `https://github.com/Degederon/GlassTaskBoard` and choose **Integration**.
+1. **Add the repository.** Select the **Open in HACS** button at the top of this page, then **Open link** and **Add**. Or, in Home Assistant, go to **Settings → Marketplace → Add via link** (on versions before 2026.11, use **HACS → ⋮ → Custom repositories**). Paste `https://github.com/Degederon/GlassTaskBoard` and choose **Integration**.
 2. **Install it.** Open **Glass Task Board**, select **Install**, then restart Home Assistant.
 3. **Turn it on.** Go to **Settings → Devices & services → + Add integration**, search for **Glass Task Board**, and select **Submit**.
 4. **Refresh your browser.** Press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**). In the companion app, use **Settings → Companion app → Debugging → Reset frontend cache**.
@@ -66,10 +72,12 @@ Need more detail? See the full [step-by-step setup](#step-by-step-setup) below.
 - [Entities and events](#entities-and-events)
 - [Automation examples](#automation-examples)
 - [Permissions and data](#permissions-and-data)
+- [Privacy](#privacy)
 - [WebSocket API](#websocket-api)
 - [Languages](#languages)
 - [Development](#development)
 - [Troubleshooting](#troubleshooting)
+- [Comments and feedback](#comments-and-feedback)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -269,7 +277,7 @@ Available presets: Aurora, Black, Sunset, Ocean, Forest, Lavender, Ember, Graphi
 
 ## Dashboard configuration
 
-For wall tablets, add the card to a **Panel** view (or a full-width **Sections** view) so it fills the screen. The card can be configured in the visual editor or in YAML:
+For wall tablets, add the card to a **Panel** view so it fills the screen. On a **Sections** dashboard the board fits the space it's given and scrolls its tasks inside it; to make it taller or wider, edit the dashboard, select the card and drag its corner, or change **Layout** in the card editor. Setting `height` overrides this in any view. The card can be configured in the visual editor or in YAML:
 
 ```yaml
 type: custom:glass-task-board
@@ -522,6 +530,12 @@ To use your own colours from an automation, set `preset: custom` and `colors: "#
 - Tasks are stored locally in `.storage/glass_tasks.board`. No data leaves your Home Assistant instance except through the notification services you configure.
 - Up to 100 tasks and 30 board members. Each task keeps its last 50 completions; the card shows the latest 12.
 
+## Privacy
+
+- Everything stays in your Home Assistant. Tasks, people and history are saved in `.storage/glass_tasks.board` on your own system.
+- Glass Task Board doesn't use any online service, account, analytics or tracking.
+- The only things that leave your Home Assistant are the reminders you set up, sent through your own notify services (for example the Home Assistant app on your phone).
+
 ## WebSocket API
 
 Custom frontends can use the following commands:
@@ -612,10 +626,14 @@ Your browser hasn't loaded the board's display file. Work through these steps in
 | The Marketplace doesn't offer an update | Open **Glass Task Board** in the Marketplace, open the **⋮** menu and choose **Update information**. Updates appear once a new release is published on GitHub. |
 | The board still looks like the old version after an update | Restart Home Assistant, then hard-refresh the browser or reset the companion app's frontend cache. The integration updates the version number in your resources automatically. |
 
+## Comments and feedback
+
+This is a concept app, and feedback shapes what comes next. Found a bug, have an idea, or want to show off your board? [Open an issue](https://github.com/Degederon/GlassTaskBoard/issues/new) and say what you'd like to see.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. When reporting a problem, please include your Home Assistant version, browser, and any relevant entries from the Home Assistant log.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE) © 2026 Degederon

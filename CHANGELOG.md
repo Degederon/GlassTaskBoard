@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.3] - 2026-12-20
+
+### Fixed
+
+- On a **Sections** dashboard the board ignored the space it was given and ran over the cards below it. It now fits its spot and scrolls its tasks inside; drag its corner in the dashboard editor to make it bigger. A `height` you set yourself still wins, and Panel views look the same as before.
+
+### Changed
+
+- Ready for the HACS default list: automatic checks (HACS, hassfest and the tests) run on every change and weekly, the manifest lists the code owner and its category (Calendars & to-dos), and the license names the copyright holder.
+- README: an **Open in HACS** button, the app icon in the header, and new **Privacy** and **Comments and feedback** sections.
+
 ## [0.4.2] - 2026-12-14
 
 ### Fixed

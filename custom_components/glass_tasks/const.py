@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "glass_tasks"
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 
 STORAGE_KEY = f"{DOMAIN}.board"
 STORAGE_VERSION = 1

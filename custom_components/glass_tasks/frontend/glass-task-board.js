@@ -5,7 +5,7 @@
  * No build step, no dependencies. Served automatically by the glass_tasks integration.
  */
 (() => {
-  const VERSION = "0.4.2";
+  const VERSION = "0.4.3";
   const TAG = "glass-task-board";
   if (customElements.get(TAG)) return;
 
@@ -649,8 +649,19 @@
       };
     }
 
+    // Home Assistant says where the card sits: "grid" on a sections dashboard, "panel" in a panel view.
+    set layout(value) {
+      this._layout = value;
+      if (this._built) this._applyConfig();
+    }
+
+    get layout() {
+      return this._layout;
+    }
+
     setConfig(config) {
       this._titleDefault = !config || config.title === undefined;
+      this._ownHeight = !!(config && config.height);
       this._config = {
         height: "calc(100vh - var(--header-height, 56px) - 16px)",
         ambient_after: 120,
@@ -911,7 +922,10 @@
     _applyConfig() {
       const c = this._config || {};
       const root = this.shadowRoot.querySelector(".root");
-      root.style.setProperty("--gm-height", c.height);
+      // In a sections grid, fill the space the grid gives the card (and scroll inside it) unless a height was set.
+      const fill = this._layout === "grid" && !this._ownHeight;
+      this.style.height = fill ? "100%" : "";
+      root.style.setProperty("--gm-height", fill ? "100%" : c.height);
       root.style.setProperty("--gm-col", `${Number(c.column_width) || 260}px`);
       const title = this._titleDefault ? this._t("default_title") : c.title;
       this.shadowRoot.querySelector(".title").textContent = title || "";
