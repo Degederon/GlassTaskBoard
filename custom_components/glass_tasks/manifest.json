@@ -1,10 +1,23 @@
 {
   "domain": "glass_tasks",
   "name": "Glass Task Board",
-  "after_dependencies": ["lovelace", "notify", "person"],
-  "codeowners": [],
+  "after_dependencies": [
+    "lovelace",
+    "notify",
+    "person"
+  ],
+  "categories": [
+    "productivity_information.calendars_todos"
+  ],
+  "codeowners": [
+    "@Degederon"
+  ],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "websocket_api"],
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/Degederon/GlassTaskBoard",
   "integration_type": "service",
   "iot_class": "local_push",
