@@ -5,7 +5,7 @@
  * No build step, no dependencies. Served automatically by the glass_tasks integration.
  */
 (() => {
-  const VERSION = "0.4.3";
+  const VERSION = "0.4.4";
   const TAG = "glass-task-board";
   if (customElements.get(TAG)) return;
 
@@ -1513,6 +1513,10 @@
     async _saveTask() {
       const ed = this._editor;
       if (!ed || ed.saving) return;
+      // A time still sitting in the time box (Add time not pressed) counts too, so it isn't lost on Save.
+      const timeBox = this.shadowRoot.querySelector("#gt-e-time");
+      const pending = (timeBox && timeBox.value) || ed.newTime;
+      if (pending) this._addTime(pending);
       if (!ed.title.trim()) {
         ed.error = this._t("err_name");
         return this._renderEditor();

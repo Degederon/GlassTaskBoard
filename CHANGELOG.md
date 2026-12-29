@@ -2,7 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [0.4.4] - 2026-12-28
+
+### Fixed
+
+- In the task form, a due time typed into the time box was thrown away if you selected **Save** (or **Add task**) without selecting **Add time** first, so the task saved as "Any time that day". Save now picks up a time that's still in the box.
 
 ### Changed
 
