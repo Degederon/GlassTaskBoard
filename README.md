@@ -6,7 +6,7 @@
 
 **A frosted-glass board for the jobs your home repeats, for Home Assistant.**
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-0.4.3-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
@@ -30,7 +30,7 @@ Glass Task Board is the companion to [Glass Message Board](https://github.com/De
 
 ### Install
 
-1. **Add the repository.** Select the **Open in HACS** button at the top of this page, then **Open link** and **Add**. Or, in Home Assistant, go to **Settings → Marketplace → Add via link** (on versions before 2026.11, use **HACS → ⋮ → Custom repositories**). Paste `https://github.com/Degederon/GlassTaskBoard` and choose **Integration**.
+1. **Find it.** In Home Assistant, go to **Settings → Marketplace** (on versions before 2026.11, open **HACS**) and search for **Glass Task Board**. Or select the **Open in HACS** button at the top of this page.
 2. **Install it.** Open **Glass Task Board**, select **Install**, then restart Home Assistant.
 3. **Turn it on.** Go to **Settings → Devices & services → + Add integration**, search for **Glass Task Board**, and select **Submit**.
 4. **Refresh your browser.** Press **Ctrl + Shift + R** (Mac: **Cmd + Shift + R**). In the companion app, use **Settings → Companion app → Debugging → Reset frontend cache**.
@@ -129,7 +129,6 @@ A single installation provides two components:
 ## Requirements
 
 - Home Assistant **2024.11** or later. On **2026.11** and later, install through the built-in **Marketplace**; on earlier versions, use **HACS**.
-- A GitHub account, to add the repository to the Marketplace or HACS.
 
 ## Step-by-step setup
 
@@ -141,16 +140,19 @@ Follow these parts in order. Each one only needs to be done once.
 
 1. Go to **Settings → Marketplace**.
 2. The first time, read the community-content warning and confirm.
-3. Choose **Add via link**, paste `https://github.com/Degederon/GlassTaskBoard`, and choose **Integration** if asked. You may be asked to connect your GitHub account.
-4. Open **Glass Task Board** and select **Install**.
+3. Search for **Glass Task Board**.
+4. Open it and select **Install**.
 5. Restart Home Assistant: **Settings → System**, select the power icon (top right), then **Restart Home Assistant**.
 
 **Using HACS (earlier versions)**
 
-1. In HACS, open the menu (⋮) and select **Custom repositories**.
-2. Paste `https://github.com/Degederon/GlassTaskBoard`, choose the category **Integration**, and select **Add**.
-3. Search for **Glass Task Board** and install it.
-4. Restart Home Assistant.
+1. Open **HACS** and search for **Glass Task Board**.
+2. Open it and select **Download**.
+3. Restart Home Assistant.
+
+**If it doesn't show up in the search**
+
+Older HACS installs can take a little while to pick up new entries. As a fallback, add it by link: in the Marketplace choose **Add via link** (in HACS, open the menu (⋮) and select **Custom repositories**), paste `https://github.com/Degederon/GlassTaskBoard`, choose **Integration**, then install it as above.
 
 **Manual installation**
 

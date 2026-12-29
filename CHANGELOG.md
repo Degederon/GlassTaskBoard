@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Glass Task Board is now in the HACS default list. The README's install steps lead with searching for it in the Marketplace or HACS, and adding it by link is kept only as a fallback. The badge now says **HACS Default**.
+
 ## [0.4.3] - 2026-12-20
 
 ### Fixed
